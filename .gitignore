@@ -1,0 +1,5 @@
+# 자동화 룰은 비공개 repo(bscp-ko)에만 둔다. 공개 포폴엔 노출 금지.
+CLAUDE.md
+.claude/
+*.zip
+.DS_Store
