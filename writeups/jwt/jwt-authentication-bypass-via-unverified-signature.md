@@ -25,15 +25,16 @@ A JWT is `header.payload.signature`, each part base64url-encoded. The signature 
    ```json
    {"iss":"portswigger","exp":1796176969,"sub":"wiener"}
    ```
+   ![screenshot: decoded session JWT payload showing sub=wiener](img/jwt-authentication-bypass-via-unverified-signature-03.png)
 
 4. Change `sub` to `administrator`, re-encode the payload as base64url, and leave the header and signature untouched — the server does not verify the signature, so there is no need to re-sign.
    ```json
    {"iss":"portswigger","exp":1796176969,"sub":"administrator"}
    ```
-   ![screenshot: payload edited so sub is administrator](img/jwt-authentication-bypass-via-unverified-signature-03.png)
+   ![screenshot: payload re-encoded after changing sub to administrator](img/jwt-authentication-bypass-via-unverified-signature-04.png)
 
 5. Replay `GET /admin` with the tampered token. Despite the signature no longer matching the payload, the admin panel returns `200`.
-   ![screenshot: admin panel reached with the tampered token](img/jwt-authentication-bypass-via-unverified-signature-04.png)
+   ![screenshot: admin panel returned 200 with the tampered session](img/jwt-authentication-bypass-via-unverified-signature-05.png)
 
 6. Use the delete link exposed in the panel to remove carlos, sending it with the same tampered token. The lab is solved.
    ```http
@@ -41,7 +42,7 @@ A JWT is `header.payload.signature`, each part base64url-encoded. The signature 
    Host: <lab-id>.web-security-academy.net
    Cookie: session=<JWT with sub changed to administrator>
    ```
-   ![screenshot: carlos deleted, lab marked solved](img/jwt-authentication-bypass-via-unverified-signature-05.png)
+   ![screenshot: carlos delete request, lab marked solved](img/jwt-authentication-bypass-via-unverified-signature-06.png)
 
 ## Notes
 - `sub` is an account name, not the URL path. The admin account is `administrator` (hinted by the 401 text), not `admin` — the `/admin` path is unrelated to the username.
